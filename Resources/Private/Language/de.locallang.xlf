@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:silentshield/Resources/Private/Language/locallang.xlf" product-name="silentshield">
+        <header/>
+        <body>
+            <trans-unit id="validator.rejected" resname="validator.rejected">
+                <source>Your submission could not be verified as coming from a person. Please try again.</source>
+                <target state="translated">Ihre Eingabe konnte nicht als menschlich bestätigt werden. Bitte versuchen Sie es erneut.</target>
+            </trans-unit>
+            <trans-unit id="validator.no_nonce" resname="validator.no_nonce">
+                <source>The spam protection could not run. Please allow JavaScript for this page, reload it and submit the form again.</source>
+                <target state="translated">Der Spamschutz konnte nicht ausgeführt werden. Bitte erlauben Sie JavaScript für diese Seite, laden Sie sie neu und senden Sie das Formular erneut ab.</target>
+            </trans-unit>
+            <trans-unit id="validator.unavailable" resname="validator.unavailable">
+                <source>The spam protection is temporarily unavailable. Please try again in a few minutes.</source>
+                <target state="translated">Der Spamschutz ist vorübergehend nicht erreichbar. Bitte versuchen Sie es in einigen Minuten erneut.</target>
+            </trans-unit>
+            <trans-unit id="formEditor.elements.SilentShield.label" resname="formEditor.elements.SilentShield.label">
+                <source>SilentShield (bot protection)</source>
+                <target state="translated">SilentShield (Bot-Schutz)</target>
+            </trans-unit>
+            <trans-unit id="formEditor.elements.SilentShield.validator.label" resname="formEditor.elements.SilentShield.validator.label">
+                <source>SilentShield check</source>
+                <target state="translated">SilentShield-Prüfung</target>
+            </trans-unit>
+            <trans-unit id="report.sdk.title" resname="report.sdk.title">
+                <source>SilentShield: PHP SDK</source>
+                <target state="translated">SilentShield: PHP-SDK</target>
+            </trans-unit>
+            <trans-unit id="report.sdk.available" resname="report.sdk.available">
+                <source>Available</source>
+                <target state="translated">Vorhanden</target>
+            </trans-unit>
+            <trans-unit id="report.sdk.missing" resname="report.sdk.missing">
+                <source>Missing</source>
+                <target state="translated">Fehlt</target>
+            </trans-unit>
+            <trans-unit id="report.sdk.missing.message" resname="report.sdk.missing.message">
+                <source>The PHP SDK (SilentShield\Client) is missing or cannot be loaded, so no submission can be checked: in Protect mode every submission of a form with SilentShield is rejected. Install the extension via Composer or use the release ZIP, which bundles the SDK in Resources/Private/PHP/silentshield-sdk.</source>
+                <target state="translated">Das PHP-SDK (SilentShield\Client) fehlt oder lässt sich nicht laden, deshalb kann keine Absendung geprüft werden: Im Modus „Schützen“ wird jede Absendung eines Formulars mit SilentShield abgewiesen. Installieren Sie die Erweiterung über Composer oder nutzen Sie das Release-ZIP, das das SDK unter Resources/Private/PHP/silentshield-sdk mitbringt.</target>
+            </trans-unit>
+            <trans-unit id="report.configuration.title" resname="report.configuration.title">
+                <source>SilentShield: configuration</source>
+                <target state="translated">SilentShield: Einrichtung</target>
+            </trans-unit>
+            <trans-unit id="report.configuration.title.site" resname="report.configuration.title.site">
+                <source>SilentShield: configuration (site %s)</source>
+                <target state="translated">SilentShield: Einrichtung (Site %s)</target>
+            </trans-unit>
+            <trans-unit id="report.configuration.complete" resname="report.configuration.complete">
+                <source>Complete</source>
+                <target state="translated">Vollständig</target>
+            </trans-unit>
+            <trans-unit id="report.configuration.incomplete" resname="report.configuration.incomplete">
+                <source>Incomplete</source>
+                <target state="translated">Unvollständig</target>
+            </trans-unit>
+            <trans-unit id="report.problem.site_key_missing" resname="report.problem.site_key_missing">
+                <source>The site key is missing: the widget does not load, so forms carry no proof and are rejected while SilentShield is reachable.</source>
+                <target state="translated">Der Site-Key fehlt: Das Widget lädt nicht, die Formulare tragen keinen Nachweis und werden abgewiesen, solange SilentShield erreichbar ist.</target>
+            </trans-unit>
+            <trans-unit id="report.problem.secret_missing" resname="report.problem.secret_missing">
+                <source>The server secret is missing (extension settings, site settings or environment variable SILENTSHIELD_SERVER_SECRET): submissions cannot be checked and follow the outage setting (fail-open: accepted unchecked, fail-closed: rejected).</source>
+                <target state="translated">Das Server-Geheimnis fehlt (Erweiterungs-Einstellungen, Site-Einstellungen oder Umgebungsvariable SILENTSHIELD_SERVER_SECRET): Absendungen können nicht geprüft werden und folgen der Einstellung für Ausfälle (fail-open: ungeprüft angenommen, fail-closed: abgewiesen).</target>
+            </trans-unit>
+            <trans-unit id="report.problem.api_url_invalid" resname="report.problem.api_url_invalid">
+                <source>The custom API address is not valid (https only, http only for localhost; scheme, host and port only): the widget does not load and submissions follow the outage setting (fail-open: accepted unchecked, fail-closed: rejected).</source>
+                <target state="translated">Die eigene API-Adresse ist ungültig (nur https, http nur für localhost; nur Schema, Host und Port): Das Widget lädt nicht, und Absendungen folgen der Einstellung für Ausfälle (fail-open: ungeprüft angenommen, fail-closed: abgewiesen).</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

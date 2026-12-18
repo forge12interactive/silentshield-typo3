@@ -1,0 +1,7 @@
+# Nur für den E2E-Lauf: Formulardefinitionen aus der Erweiterung zulassen.
+TYPO3:
+  CMS:
+    Form:
+      persistenceManager:
+        allowedExtensionPaths:
+          100: EXT:silentshield/Tests/E2E/Fixtures/

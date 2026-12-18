@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers"
+      xmlns:ss="http://typo3.org/ns/Forge12/Silentshield/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<formvh:renderRenderable renderable="{element}">
+    <ss:widget />
+    <f:comment>Leeres Feld im EXT:form-Namensraum: so laeuft der Validator bei jeder Absendung. Die Nonce selbst setzt
+        das Widget als behavior_nonce direkt ins Formular.</f:comment>
+    <f:form.hidden property="{element.identifier}" value="" id="{element.uniqueIdentifier}" />
+    <f:comment>SIL-2786/SIL-2905: Name des Formulars fuer das Widget. Das Widget liest data-ss-form seit SIL-2868 auch
+        von einem Element IM Formular (kein eigenes Skript mehr); der Validator schickt denselben Schluessel
+        (SilentShieldValidator::FORM_MARKER_PREFIX). Das Formular-Tag selbst gehoert EXT:form.</f:comment>
+    <span hidden data-ss-form="typo3:{element.rootForm.identifier}"></span>
+    <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+        <f:if condition="{validationResults.flattenedErrors}">
+            <div class="{element.properties.containerClassAttribute} error form-text" role="alert">
+                <f:for each="{validationResults.errors}" as="error">
+                    <f:format.htmlspecialchars>{formvh:translateElementError(element: element, error: error)}</f:format.htmlspecialchars>
+                </f:for>
+            </div>
+        </f:if>
+    </f:form.validationResults>
+</formvh:renderRenderable>
+</html>

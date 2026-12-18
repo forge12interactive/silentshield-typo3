@@ -1,0 +1,53 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          formEditor:
+            formEditorPartials:
+              FormElement-SilentShield: 'Stage/SimpleTemplate'
+            translationFiles:
+              1764662400: 'EXT:silentshield/Resources/Private/Language/locallang.xlf'
+
+          formElementsDefinition:
+            Form:
+              renderingOptions:
+                partialRootPaths:
+                  1764662400: 'EXT:silentshield/Resources/Private/Frontend/Partials/'
+                translation:
+                  translationFiles:
+                    1764662400: 'EXT:silentshield/Resources/Private/Language/locallang.xlf'
+
+            # Das Element haengt seinen Validator selbst an (SilentShieldElement::initializeFormElement), deshalb
+            # steht hier KEIN vorbelegter Validator: er liesse sich im Editor entfernen.
+            SilentShield:
+              implementationClassName: 'Forge12\Silentshield\Form\Element\SilentShieldElement'
+              renderingOptions:
+                templateName: 'SilentShield'
+              properties:
+                containerClassAttribute: 'silentshield'
+              formEditor:
+                label: 'formEditor.elements.SilentShield.label'
+                group: custom
+                groupSorting: 1764
+                iconIdentifier: 'silentshield-form-element'
+                predefinedDefaults: {}
+                editors:
+                  100:
+                    identifier: header
+                    templateName: Inspector-FormElementHeaderEditor
+                  200:
+                    identifier: label
+                    templateName: Inspector-TextEditor
+                    label: formEditor.elements.FormElement.editor.label.label
+                    propertyPath: label
+                  9999:
+                    identifier: removeButton
+                    templateName: Inspector-RemoveElementEditor
+
+          validatorsDefinition:
+            SilentShield:
+              implementationClassName: 'Forge12\Silentshield\Form\Validator\SilentShieldValidator'
+              formEditor:
+                iconIdentifier: form-validator
+                label: 'formEditor.elements.SilentShield.validator.label'

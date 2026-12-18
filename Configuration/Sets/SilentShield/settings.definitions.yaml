@@ -1,0 +1,33 @@
+# Site-Settings (TYPO3 13). Leere Werte fallen auf die Extension-Konfiguration zurueck.
+# Das Server-Geheimnis steht hier bewusst NICHT: der Settings-Editor zeigt Werte im Klartext und schreibt sie in
+# settings.yaml. Es kommt aus der Extension-Konfiguration oder der Umgebungsvariable SILENTSHIELD_SERVER_SECRET
+# (je Site: silentshield.serverSecret in der Site-Konfiguration, am besten als %env(...)%-Platzhalter).
+categories:
+  silentshield:
+    label: SilentShield
+
+settings:
+  silentshield.siteKey:
+    label: 'Site key (public)'
+    description: 'Loads the widget (client.js?k=…). Site keys are bound to a domain: one key per site. Empty: extension configuration.'
+    category: silentshield
+    type: string
+    default: ''
+  silentshield.apiRegion:
+    label: 'API endpoint'
+    description: '"default" (api.silentshield.io) or "eu" (api-eu.silentshield.io). Empty: extension configuration.'
+    category: silentshield
+    type: string
+    default: ''
+  silentshield.mode:
+    label: 'Mode'
+    description: '"enforce" (Protect) rejects bots, "observe" (Observe) only logs. Empty: extension configuration.'
+    category: silentshield
+    type: string
+    default: ''
+  silentshield.failureMode:
+    label: 'When SilentShield cannot be reached'
+    description: '"open" lets submissions through, "closed" rejects them. Empty: extension configuration.'
+    category: silentshield
+    type: string
+    default: ''

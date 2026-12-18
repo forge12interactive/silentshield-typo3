@@ -1,0 +1,35 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Forge12\Silentshield\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Configuration/Settings.php'
+      - '../Classes/Verification/Decision.php'
+      - '../Classes/Verification/VerifyOutcome.php'
+      - '../Classes/Form/Element/*'
+
+  Forge12\Silentshield\Verification\VerifierInterface:
+    alias: Forge12\Silentshield\Verification\SdkVerifier
+
+  # Ein Exemplar je Anfrage: der Zwischenspeicher je Nonce gilt für alle Validatoren derselben Absendung.
+  Forge12\Silentshield\Verification\SubmissionGuard:
+    public: true
+
+  # Validatoren dürfen nicht geteilt werden (Optionen und Fehler je Exemplar), EXT:form holt sie über makeInstance.
+  Forge12\Silentshield\Form\Validator\SilentShieldValidator:
+    public: true
+    shared: false
+
+  Forge12\Silentshield\ViewHelpers\WidgetViewHelper:
+    public: true
+    shared: false
+
+  Forge12\Silentshield\EventListener\ContentSecurityPolicyListener:
+    tags:
+      - name: event.listener
+        identifier: 'silentshield/csp-api-origin'
+        event: TYPO3\CMS\Core\Security\ContentSecurityPolicy\Event\PolicyMutatedEvent

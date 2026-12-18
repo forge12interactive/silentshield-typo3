@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:silentshield/Resources/Private/Language/locallang.xlf" product-name="silentshield">
+        <header/>
+        <body>
+            <trans-unit id="validator.rejected" resname="validator.rejected">
+                <source>Your submission could not be verified as coming from a person. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="validator.no_nonce" resname="validator.no_nonce">
+                <source>The spam protection could not run. Please allow JavaScript for this page, reload it and submit the form again.</source>
+            </trans-unit>
+            <trans-unit id="validator.unavailable" resname="validator.unavailable">
+                <source>The spam protection is temporarily unavailable. Please try again in a few minutes.</source>
+            </trans-unit>
+            <trans-unit id="formEditor.elements.SilentShield.label" resname="formEditor.elements.SilentShield.label">
+                <source>SilentShield (bot protection)</source>
+            </trans-unit>
+            <trans-unit id="formEditor.elements.SilentShield.validator.label" resname="formEditor.elements.SilentShield.validator.label">
+                <source>SilentShield check</source>
+            </trans-unit>
+            <trans-unit id="report.sdk.title" resname="report.sdk.title">
+                <source>SilentShield: PHP SDK</source>
+            </trans-unit>
+            <trans-unit id="report.sdk.available" resname="report.sdk.available">
+                <source>Available</source>
+            </trans-unit>
+            <trans-unit id="report.sdk.missing" resname="report.sdk.missing">
+                <source>Missing</source>
+            </trans-unit>
+            <trans-unit id="report.sdk.missing.message" resname="report.sdk.missing.message">
+                <source>The PHP SDK (SilentShield\Client) is missing or cannot be loaded, so no submission can be checked: in Protect mode every submission of a form with SilentShield is rejected. Install the extension via Composer or use the release ZIP, which bundles the SDK in Resources/Private/PHP/silentshield-sdk.</source>
+            </trans-unit>
+            <trans-unit id="report.configuration.title" resname="report.configuration.title">
+                <source>SilentShield: configuration</source>
+            </trans-unit>
+            <trans-unit id="report.configuration.title.site" resname="report.configuration.title.site">
+                <source>SilentShield: configuration (site %s)</source>
+            </trans-unit>
+            <trans-unit id="report.configuration.complete" resname="report.configuration.complete">
+                <source>Complete</source>
+            </trans-unit>
+            <trans-unit id="report.configuration.incomplete" resname="report.configuration.incomplete">
+                <source>Incomplete</source>
+            </trans-unit>
+            <trans-unit id="report.problem.site_key_missing" resname="report.problem.site_key_missing">
+                <source>The site key is missing: the widget does not load, so forms carry no proof and are rejected while SilentShield is reachable.</source>
+            </trans-unit>
+            <trans-unit id="report.problem.secret_missing" resname="report.problem.secret_missing">
+                <source>The server secret is missing (extension settings, site settings or environment variable SILENTSHIELD_SERVER_SECRET): submissions cannot be checked and follow the outage setting (fail-open: accepted unchecked, fail-closed: rejected).</source>
+            </trans-unit>
+            <trans-unit id="report.problem.api_url_invalid" resname="report.problem.api_url_invalid">
+                <source>The custom API address is not valid (https only, http only for localhost; scheme, host and port only): the widget does not load and submissions follow the outage setting (fail-open: accepted unchecked, fail-closed: rejected).</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

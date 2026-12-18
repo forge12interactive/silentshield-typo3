@@ -1,0 +1,20 @@
+# cat=basic/enable/10; type=string; label=Site key (public): Shown in the page source, loads the SilentShield widget (client.js?k=...). A site setting "silentshield.siteKey" overrides it per site.
+siteKey =
+
+# cat=basic/enable/20; type=string; label=Server secret: Sent only from your server to /v1/verify, never to the browser. Leave empty to use the environment variable SILENTSHIELD_SERVER_SECRET (recommended). A site setting "silentshield.serverSecret" overrides it per site.
+serverSecret =
+
+# cat=basic/enable/30; type=options[Default (api.silentshield.io)=default,EU (api-eu.silentshield.io)=eu]; label=API endpoint
+apiRegion = default
+
+# cat=basic/enable/40; type=string; label=Own API base URL (optional): Replaces the endpoint above, e.g. https://api-eu.silentshield.io. Must be https (http only for localhost/127.0.0.1, for tests).
+apiBaseUrl =
+
+# cat=basic/enable/50; type=options[Protect (reject bots)=enforce,Observe (log only, never reject)=observe]; label=Mode
+mode = enforce
+
+# cat=basic/enable/60; type=options[Let submissions through (fail-open)=open,Reject submissions (fail-closed)=closed]; label=When SilentShield cannot be reached: Applies to network errors, timeouts, 5xx, a refused key and a missing configuration. A bot verdict is never let through in Protect mode.
+failureMode = open
+
+# cat=basic/enable/70; type=int+; label=Timeout in seconds for the server check
+timeout = 5

@@ -1,0 +1,11 @@
+# Nur für den E2E-Lauf: eine Seite, die das Kontaktformular aus den Fixtures über das EXT:form-Plugin rendert.
+page = PAGE
+page.5 = TEXT
+page.5.value = <h1>E2E contact</h1>
+page.10 = USER_INT
+page.10 {
+  userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
+  extensionName = Form
+  pluginName = Formframework
+  settings.persistenceIdentifier = EXT:silentshield/Tests/E2E/Fixtures/contact.form.yaml
+}
