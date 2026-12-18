@@ -111,6 +111,27 @@ final class ContentSecurityPolicyListenerTest extends UnitTestCase
         return $event->getCurrentPolicy();
     }
 
+    /**
+     * Policy::compile() nimmt bis TYPO3 13 die Nonce, ab TYPO3 14 ein PolicyBag (internes Paket der Anfrage).
+     */
+    private function compileArgument(ConsumableNonce $nonce): object
+    {
+        $bagClass = 'TYPO3\CMS\Core\Security\ContentSecurityPolicy\Middleware\PolicyBag';
+        $firstParameter = (new \ReflectionMethod(Policy::class, 'compile'))->getParameters()[0];
+        if (!class_exists($bagClass) || (string) $firstParameter->getType() !== $bagClass) {
+            return $nonce;
+        }
+        // ResourceHashCollection ist final readonly und braucht Dienste; die Hash-Sammlung bleibt hier leer.
+        $resourceHashes = (new \ReflectionClass(\TYPO3\CMS\Core\Page\ResourceHashCollection::class))->newInstanceWithoutConstructor();
+        return new $bagClass(
+            Scope::frontend(),
+            new \TYPO3\CMS\Core\Type\Map(),
+            new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\Configuration\Behavior(),
+            $nonce,
+            new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\DirectiveHashCollection($resourceHashes),
+        );
+    }
+
     /** @return array<string, string> Direktive => Quellen, wie TYPO3 sie in die Kopfzeile schreibt */
     private function compiled(Policy $policy): array
     {
@@ -118,7 +139,7 @@ final class ContentSecurityPolicyListenerTest extends UnitTestCase
         // TYPO3 schreibt die Nonce nur, wenn die Seite sie benutzt hat (das Widget-Skript tut das).
         $nonce->consume();
         $directives = [];
-        foreach (explode('; ', $policy->compile($nonce)) as $part) {
+        foreach (explode('; ', $policy->compile($this->compileArgument($nonce))) as $part) {
             [$name, $sources] = array_pad(explode(' ', $part, 2), 2, '');
             $directives[$name] = $sources;
         }

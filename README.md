@@ -4,7 +4,7 @@ Unsichtbarer Bot-Schutz für Formulare aus **EXT:form**: Das SilentShield-Widget
 (kein Rätsel, kein Klick), die Erweiterung fragt beim Absenden auf Ihrem Server nach, ob ein Mensch abgesendet hat
 (`POST /v1/verify`), und weist Bots mit einer Formular-Fehlermeldung ab.
 
-- TYPO3 **12.4 LTS** und **13.4 LTS**, PHP 8.1+ (TYPO3 13: 8.2+)
+- TYPO3 **12.4 LTS**, **13.4 LTS** und **14.3 LTS**, PHP 8.1+ (TYPO3 13 und 14: 8.2+)
 - Serverprüfung über das PHP-SDK `forge12interactive/silentshield-sdk` (ab 1.6: rechnet auch den Formularschlüssel, SIL-2893)
 - Extension-Key `silentshield`, Composer-Paket `forge12interactive/silentshield-typo3`
 
@@ -16,10 +16,9 @@ Unsichtbarer Bot-Schutz für Formulare aus **EXT:form**: Das SilentShield-Widget
 
 ### Composer (empfohlen)
 
-Das PHP-SDK wird (noch) nicht über Packagist verteilt, sondern aus seinem GitHub-Repository:
+Das PHP-SDK (`forge12interactive/silentshield-sdk`) kommt als Abhängigkeit von Packagist mit:
 
 ```bash
-composer config repositories.silentshield-sdk vcs https://github.com/forge12interactive/silentshield-sdk-php
 composer require forge12interactive/silentshield-typo3
 vendor/bin/typo3 extension:setup
 ```

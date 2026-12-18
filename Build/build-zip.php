@@ -82,7 +82,7 @@ if (!$sdkHasFormKey) {
 }
 
 // Was in das Paket gehört. Tests, Build-Werkzeug, .Build/ und dist/ bleiben draußen.
-$entries = ['Classes', 'Configuration', 'Resources', 'composer.json', 'ext_emconf.php', 'ext_localconf.php',
+$entries = ['Classes', 'Configuration', 'Documentation', 'Resources', 'composer.json', 'ext_emconf.php', 'ext_localconf.php',
     'ext_conf_template.txt', 'README.md', 'CHANGELOG.md', 'LICENSE'];
 $bundledPrefix = 'Resources/Private/PHP/silentshield-sdk/';
 

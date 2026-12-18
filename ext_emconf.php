@@ -8,16 +8,16 @@ $EM_CONF[$_EXTKEY] = [
     'author_email' => 'info@forge12.com',
     'author_company' => 'Forge12 Interactive',
     'state' => 'beta',
-    'version' => '0.1.0',
+    'version' => '0.2.0',
     'constraints' => [
         'depends' => [
-            'typo3' => '12.4.0-13.4.99',
-            'form' => '12.4.0-13.4.99',
+            'typo3' => '12.4.0-14.3.99',
+            'form' => '12.4.0-14.3.99',
         ],
         'conflicts' => [],
         // SIL-2792: Statusbericht im Modul „Berichte“ (Classes/Report/StatusReport.php); ohne EXT:reports entfällt er.
         'suggests' => [
-            'reports' => '12.4.0-13.4.99',
+            'reports' => '12.4.0-14.3.99',
         ],
     ],
     'autoload' => [

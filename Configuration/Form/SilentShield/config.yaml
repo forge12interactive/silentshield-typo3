@@ -1,0 +1,8 @@
+# TYPO3 14.2+: EXT:form finds form sets by directory (Configuration/Form/<SetName>/config.yaml). TYPO3 12/13 ignore this
+# directory and get the same file through the TypoScript registration in ext_localconf.php.
+name: forge12/silentshield
+label: SilentShield
+priority: 100
+
+imports:
+  - { resource: 'EXT:silentshield/Configuration/Yaml/FormSetup.yaml' }

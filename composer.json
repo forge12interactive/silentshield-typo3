@@ -23,36 +23,26 @@
     ],
     "support": {
         "email": "info@forge12.com",
-        "docs": "https://silentshield.io/docs"
+        "docs": "https://silentshield.io/docs",
+        "source": "https://github.com/forge12interactive/silentshield-typo3",
+        "issues": "https://github.com/forge12interactive/silentshield-typo3/issues"
     },
     "require": {
         "php": "^8.1",
-        "typo3/cms-core": "^12.4 || ^13.4",
-        "typo3/cms-extbase": "^12.4 || ^13.4",
-        "typo3/cms-fluid": "^12.4 || ^13.4",
-        "typo3/cms-form": "^12.4 || ^13.4",
+        "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
+        "typo3/cms-extbase": "^12.4 || ^13.4 || ^14.3",
+        "typo3/cms-fluid": "^12.4 || ^13.4 || ^14.3",
+        "typo3/cms-form": "^12.4 || ^13.4 || ^14.3",
         "forge12interactive/silentshield-sdk": "^1.6"
     },
     "require-dev": {
         "phpunit/phpunit": "^10.5 || ^11.2",
-        "typo3/cms-reports": "^12.4 || ^13.4",
+        "typo3/cms-reports": "^12.4 || ^13.4 || ^14.3",
         "typo3/testing-framework": "^8.2 || ^9.0"
     },
     "suggest": {
         "typo3/cms-reports": "Shows whether the PHP SDK, site key, server secret and API address are set up (Reports → Status report)."
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../../sdks/php",
-            "options": {
-                "symlink": false,
-                "versions": {
-                    "forge12interactive/silentshield-sdk": "1.6.0"
-                }
-            }
-        }
-    ],
     "autoload": {
         "psr-4": {
             "Forge12\\Silentshield\\": "Classes/"

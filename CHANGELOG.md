@@ -1,5 +1,15 @@
 # Changelog — SilentShield für TYPO3
 
+## 0.2.0
+
+- TYPO3 14 LTS (14.3) is supported in addition to 12.4 and 13.4 (`composer.json` and `ext_emconf.php`).
+  On TYPO3 14.2+ the form configuration is registered through EXT:form's directory discovery
+  (`Configuration/Form/SilentShield/config.yaml`); the TypoScript registration (`yamlConfigurations`), deprecated
+  in 14.2, is only used on 12.4 and 13.4.
+- Documentation for docs.typo3.org (`Documentation/`): installation, configuration, form element.
+- The published `composer.json` no longer contains the development path repository for the PHP SDK, and links the
+  GitHub repository and issue tracker (`support`).
+
 ## 0.1.0 (unveröffentlicht)
 
 - EXT:form: Formularelement „SilentShield“ mit eigenem Validator (prüft `behavior_nonce` beim Absenden über

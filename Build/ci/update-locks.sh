@@ -13,7 +13,7 @@ cp composer.json "$backup"
 restore() { cp "$backup" composer.json; rm -f "$backup" composer.lock; }
 trap restore EXIT
 
-for major in 12 13; do
+for major in 12 13 14; do
     cp "$backup" composer.json
     rm -f composer.lock
     Build/ci/pin-typo3.sh "$major"
